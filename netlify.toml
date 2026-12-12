@@ -1,0 +1,22 @@
+# Frontend sur Netlify, API ailleurs (Render, Railway, VPS…)
+# 1. Remplacez l'URL ci-dessous par celle de votre backend déployé.
+# 2. Dans backend/.env : CORS_ORIGINS=https://votre-site.netlify.app (inutile avec le proxy ci-dessous).
+[build]
+  publish = "frontend"
+
+[[redirects]]
+  from = "/api/*"
+  to = "https://VOTRE-API.onrender.com/api/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/uploads/*"
+  to = "https://VOTRE-API.onrender.com/uploads/:splat"
+  status = 200
+  force = true
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
